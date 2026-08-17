@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{ card.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <div class="card-detail">
+            <h2>{{ card.title }}</h2>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                <div class="flash-{{ category }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+
+            <div class="card-info">
+                <p><strong>Подзаголовок:</strong> {{ card.subtitle }}</p>
+                <p>{{ card.text }}</p>
+            </div>
+
+            <div class="card-actions">
+                <a href="{{ url_for('index') }}">
+                    <button class="btn-back">Назад к списку</button>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

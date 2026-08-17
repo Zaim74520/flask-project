@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Все карточки{% endblock %}
+
+{% block content %}
+<h1>Все карточки</h1>
+
+{% if cards %}
+<!-- Этот класс включает CSS-сетку (Grid Layout) -->
+<div class="cards-grid">
+
+    {% for card in cards %}
+    <!-- Этот класс применяет стили карточки: тень, скругления, полоску -->
+    <div class="card">
+        <h2>{{ card.title }}</h2>
+
+        {% if card.subtitle %}
+        <h3>{{ card.subtitle }}</h3>
+        {% endif %}
+
+        <p>{{ card.text }}</p>
+    </div>
+    {% endfor %}
+
+</div>
+{% else %}
+<p>Карточек пока нет. Создайте первую!</p>
+{% endif %}
+{% endblock %}
