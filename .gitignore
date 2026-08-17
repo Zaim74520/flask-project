@@ -1,4 +1,7 @@
 venv/
 __pycache__/
+*.pyc
+instance/
+migrations/versions/
 site.db
 .DS_Store
